@@ -1,0 +1,22 @@
+[package]
+name = "tinyspsc"
+version = "0.1.0"
+edition = "2021"
+description = "Lock-free single-producer single-consumer ring buffer (Lamport 1983) in pure Rust"
+license = "MIT"
+authors = ["Saulo Duttra"]
+repository = "https://github.com/sauloduttra/tinyspsc"
+
+[lib]
+name = "tinyspsc"
+path = "src/lib.rs"
+
+[[bench]]
+name = "throughput"
+path = "benches/throughput.rs"
+harness = false       # we provide our own main() instead of pulling in libtest+criterion
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
